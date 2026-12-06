@@ -1,0 +1,62 @@
+# ==========================================
+# CONTEXT-AWARE ZTNA - CONFIGURATION FILE
+# ==========================================
+
+# 1. Mode of Operation
+mode: "observe-only"  # Change to "enforce" later to actually block IPs
+
+# 2. Traffic Source
+traffic:
+  source_type: "log_folder"  # Options: "log_folder" (for testing) or "interface" (live)
+  log_folder: "./data/logs"  # Where your sample Zeek logs will sit
+  interface: "eth1"          # The network card name for live capture later
+
+# 3. Network Map (Based on Member A's GNS3 Lab)
+zones:
+  users:      "10.10.10.0/24"
+  servers:    "10.10.20.0/24"
+  dmz:        "10.10.30.0/24"
+  quarantine: "10.10.50.0/24"
+  untrusted:  "10.10.66.0/24"
+  management: "10.10.99.0/24"
+
+# 4. Context: Which servers are most important?
+# (If an attacker hits these, the risk score will be higher)
+sensitive_servers:
+  - "10.10.20.22" # DB-SRV (Database)
+  - "10.10.20.24" # AUTH-SRV (Login Server)
+
+# 5. Trusted IPs (NEVER block these)
+trusted_ips:
+  - "10.10.10.1"  # Gateway
+  - "10.10.20.1"  # Gateway
+  - "10.10.99.11" # ADMIN-PC
+  - "10.10.99.12" # RISK-ENGINE (Your code)
+  - "10.10.99.13" # MON-SENSOR (Zeek)
+
+# 6. Firewall Connector
+firewall:
+  type: "pfsense"           # Options: "pfsense" or "nftables"
+  host: "192.168.18.50"     # pfSense admin IP
+  ssh_user: "admin"
+  blocked_list: "blocked_ips"       # The pfSense alias to add blocked IPs to
+  quarantine_list: "quarantine_ips" # The pfSense alias for restricted IPs
+
+# 7. Scoring Thresholds (0 to 100)
+# Based on these numbers, the policy engine makes a decision.
+scoring:
+  allow_max: 40       # 0-40 = ALLOW
+  restrict_max: 70    # 41-70 = RESTRICT (Quarantine)
+  deny_min: 71        # 71-100 = DENY (Block)
+  default_block_seconds: 300 # 5 minutes (TTL)
+
+# 8. Database & Dashboard (For later tasks)
+database:
+  host: "localhost"
+  port: 3306
+  user: "ztna_user"
+  password: "change_me_later"
+  name: "ztna_db"
+
+dashboard:
+  port: 8080
