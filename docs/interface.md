@@ -1,3 +1,10 @@
+# Interface Contract
+
+This is the agreed data format between Member A (Network/Lab) and Member B (Software Engine).
+
+## 1. Event (Data sent FROM Member A's Lab TO Member B's Engine)
+
+```json
 {
   "timestamp": "2026-12-03T10:15:30Z",
   "src_ip": "10.10.66.11",
