@@ -1,0 +1,5 @@
+#separator \x09
+#fields	ts	uid	id.orig_h	id.orig_p	id.resp_h	id.resp_p	proto	service	duration	orig_bytes	resp_bytes	conn_state
+1717426530.123	C1	10.10.66.11	54321	10.10.20.22	22	tcp	-	0.5	120	0	S0
+1717426540.789	C2	10.10.10.11	55000	10.10.20.21	80	tcp	http	1.2	500	2000	SF
+1717426545.000	C3	10.10.66.11	54322	10.10.20.21	80	tcp	http	1.0	300	500	SF
