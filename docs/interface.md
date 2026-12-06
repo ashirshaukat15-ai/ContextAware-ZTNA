@@ -16,3 +16,14 @@ This is the agreed data format between Member A (Network/Lab) and Member B (Soft
   "source": "zeek",
   "details": {}
 }
+
+## Decision (Data sent FROM Member B's Engine TO the Firewall/Response)
+
+```json
+{
+  "ip": "10.10.66.11",
+  "action": "deny",
+  "ttl_seconds": 300,
+  "risk_score": 87,
+  "reason": "port_scan"
+}
